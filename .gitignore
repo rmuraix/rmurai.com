@@ -23,8 +23,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# wrangler files
-.wrangler
+# Cloudflare CLI (cf) build output, types and local state
+.cloudflare
 .dev.vars*
 !.dev.vars.example
 !.env.example
