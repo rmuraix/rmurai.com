@@ -1,4 +1,4 @@
-import { site, socialLinks } from './site';
+import { identityLinks, site, socialLinks } from './site';
 import type { ZennArticle } from './zenn';
 
 type JsonLdNode = Record<string, unknown>;
@@ -111,7 +111,7 @@ export function buildJsonLd({ publications = [], awards = [], articles = [] }: J
       jobTitle: site.role,
       description: site.bio,
       image: `${site.url}/og.png`,
-      sameAs: [...socialLinks.map((link) => link.href), site.zenn],
+      sameAs: [...socialLinks.map((link) => link.href), site.zenn, ...identityLinks],
       mainEntityOfPage: ref(ids.webpage),
       ...(awards.length > 0 && { award: awards.map((award) => `${award.title}, ${award.event}`) }),
     },

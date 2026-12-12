@@ -63,7 +63,7 @@ const nameWords = site.name.split(' ').map((word) => [...word]);
 			{
 				socialLinks.map((link) => (
 					<a class="chip mono" href={link.href} target="_blank" rel="me noopener noreferrer">
-						{link.icon && <Icon name={link.icon} class="size-4" />}
+						<Icon name={link.icon} class="size-4" />
 						{link.label}
 					</a>
 				))

@@ -1,7 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import { buildJsonLd, serializeJsonLd } from '@/lib/jsonld';
-import { site } from '@/lib/site';
+import { identityLinks, site } from '@/lib/site';
 import '@/styles/global.css';
 
 interface Props {
@@ -43,6 +43,7 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url);
 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		{identityLinks.map((href) => <link rel="me" href={href} />)}
 		<link rel="sitemap" href="/sitemap-index.xml" />
 
 		<Font cssVariable="--sn-font-heading" preload />

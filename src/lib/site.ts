@@ -1,7 +1,7 @@
 export interface SocialLink {
   label: string;
   href: string;
-  icon?: "github" | "linkedin" | "googleScholar";
+  icon: "github" | "linkedin" | "googleScholar";
 }
 
 export const site = {
@@ -24,9 +24,13 @@ export const socialLinks: SocialLink[] = [
     href: "https://scholar.google.com/citations?user=dyLFMLoAAAAJ",
     icon: "googleScholar",
   },
-  { label: "Hugging Face", href: "https://huggingface.co/rmuraix" },
-  { label: "ORCID", href: `https://orcid.org/${site.orcid}` },
 ];
+
+/** Accounts that identify the person to search engines but are not shown on the page. */
+export const identityLinks = [
+  "https://huggingface.co/rmuraix",
+  `https://orcid.org/${site.orcid}`,
+] as const;
 
 export const sections = [
   { id: "index", label: "index" },
