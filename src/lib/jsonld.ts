@@ -101,6 +101,12 @@ export function buildJsonLd({ publications = [], awards = [], articles = [] }: J
       '@type': 'Person',
       '@id': ids.person,
       name: site.name,
+      alternateName: site.alternateNames,
+      identifier: {
+        '@type': 'PropertyValue',
+        propertyID: 'ORCID',
+        value: `https://orcid.org/${site.orcid}`,
+      },
       url: site.url,
       jobTitle: site.role,
       description: site.bio,

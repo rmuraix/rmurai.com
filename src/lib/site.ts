@@ -1,11 +1,13 @@
 export interface SocialLink {
   label: string;
   href: string;
-  icon: "github" | "linkedin" | "googleScholar";
+  icon: "github" | "linkedin" | "googleScholar" | "huggingFace" | "orcid";
 }
 
 export const site = {
   name: "Ryota Murai",
+  alternateNames: ["村井亮太", "rmuraix"],
+  orcid: "0009-0007-0248-9267",
   role: "Master's Student in Computer Vision",
   bio: "I work on making visual information legible to machines — sign language recognition, temporal localization, and multimodal fusion — and on turning those results into systems people can actually use.",
   url: "https://rmurai.com",
@@ -22,6 +24,8 @@ export const socialLinks: SocialLink[] = [
     href: "https://scholar.google.com/citations?user=dyLFMLoAAAAJ",
     icon: "googleScholar",
   },
+  { label: "Hugging Face", href: "https://huggingface.co/rmuraix", icon: "huggingFace" },
+  { label: "ORCID", href: `https://orcid.org/${site.orcid}`, icon: "orcid" },
 ];
 
 export const sections = [
