@@ -1,21 +1,16 @@
 ---
 import { Font } from 'astro:assets';
-import { site, socialLinks } from '@/lib/site';
+import { buildJsonLd, serializeJsonLd } from '@/lib/jsonld';
+import { site } from '@/lib/site';
 import '@/styles/global.css';
 
+interface Props {
+	jsonLd?: object;
+}
+
+const { jsonLd = buildJsonLd() } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
 const ogImage = new URL('/og.png', Astro.site ?? site.url);
-
-const personLd = {
-	'@context': 'https://schema.org',
-	'@type': 'Person',
-	name: site.name,
-	url: site.url,
-	jobTitle: site.role,
-	description: site.description,
-	image: ogImage.href,
-	sameAs: socialLinks.map((link) => link.href),
-};
 ---
 
 <!doctype html>
@@ -68,7 +63,7 @@ const personLd = {
 			})();
 		</script>
 
-		<script type="application/ld+json" is:inline set:html={JSON.stringify(personLd)} />
+		<script type="application/ld+json" is:inline set:html={serializeJsonLd(jsonLd)} />
 	</head>
 
 	<body>
