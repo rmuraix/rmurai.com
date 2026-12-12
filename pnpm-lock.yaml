@@ -167,7 +167,7 @@ importers:
   .:
     dependencies:
       '@astrojs/cloudflare':
-        specifier: 15.0.0
+        specifier: ^15.0.0
         version: 15.0.0(@types/node@24.12.0)(astro@7.5.0(@types/node@24.12.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(workerd@1.20261208.1)(yaml@2.9.1)
       '@astrojs/sitemap':
         specifier: ^3.7.6
