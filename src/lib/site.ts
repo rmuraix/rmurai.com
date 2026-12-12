@@ -1,7 +1,7 @@
 export interface SocialLink {
   label: string;
   href: string;
-  icon: "github" | "linkedin" | "googleScholar" | "huggingFace" | "orcid";
+  icon?: "github" | "linkedin" | "googleScholar";
 }
 
 export const site = {
@@ -24,8 +24,8 @@ export const socialLinks: SocialLink[] = [
     href: "https://scholar.google.com/citations?user=dyLFMLoAAAAJ",
     icon: "googleScholar",
   },
-  { label: "Hugging Face", href: "https://huggingface.co/rmuraix", icon: "huggingFace" },
-  { label: "ORCID", href: `https://orcid.org/${site.orcid}`, icon: "orcid" },
+  { label: "Hugging Face", href: "https://huggingface.co/rmuraix" },
+  { label: "ORCID", href: `https://orcid.org/${site.orcid}` },
 ];
 
 export const sections = [
