@@ -6,6 +6,8 @@ export interface SocialLink {
 
 export const site = {
   name: "Ryota Murai",
+  alternateNames: ["村井亮太", "rmuraix"],
+  orcid: "0009-0007-0248-9267",
   role: "Master's Student in Computer Vision",
   bio: "I work on making visual information legible to machines — sign language recognition, temporal localization, and multimodal fusion — and on turning those results into systems people can actually use.",
   url: "https://rmurai.com",
@@ -23,6 +25,12 @@ export const socialLinks: SocialLink[] = [
     icon: "googleScholar",
   },
 ];
+
+/** Accounts that identify the person to search engines but are not shown on the page. */
+export const identityLinks = [
+  "https://huggingface.co/rmuraix",
+  `https://orcid.org/${site.orcid}`,
+] as const;
 
 export const sections = [
   { id: "index", label: "index" },
