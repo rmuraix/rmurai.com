@@ -182,8 +182,8 @@ importers:
         specifier: ^14.9.1
         version: 14.14.0
       simple-icons:
-        specifier: ^16.37.0
-        version: 16.37.0
+        specifier: ^16.40.0
+        version: 16.40.0
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -2863,8 +2863,8 @@ packages:
   signal-exit@3.0.7:
     resolution: {integrity: sha512-wnD2ZE+l+SPC/uoS0vXeE9L1+0wuaMqKlfz9AMUo38JsyLSBWSFcHR1Rri62LZc12vLr1gb3jl7iwQhgwpAbGQ==}
 
-  simple-icons@16.37.0:
-    resolution: {integrity: sha512-8mCJIhpMYOL9g13GW59EiL3sVXJnTEKGCTZFaekl9UQ3Qo0SwVjnLaJ82QiaH8BKBdouEDzrHMXIWh8cBIy48A==}
+  simple-icons@16.40.0:
+    resolution: {integrity: sha512-mR75mzXiX1woDbERaCYfDOn9/AuneWb0c4N+fLjqi5foLEz7HT4nYJfXZD1p8qwbFRVYvMAGHkc7ME4TnDCQyA==}
     engines: {node: '>=0.12.18'}
 
   sisteransi@2.0.0:
@@ -6094,7 +6094,7 @@ snapshots:
 
   signal-exit@3.0.7: {}
 
-  simple-icons@16.37.0: {}
+  simple-icons@16.40.0: {}
 
   sisteransi@2.0.0: {}
 
