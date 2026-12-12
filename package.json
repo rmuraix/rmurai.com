@@ -16,7 +16,8 @@
 		"astro": "astro",
 		"generate-types": "wrangler types",
 		"deploy": "astro build && wrangler deploy",
-		"cf-typegen": "wrangler types"
+		"cf-typegen": "wrangler types",
+		"lhci": "lhci autorun"
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^14.4.9",
@@ -29,6 +30,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
+		"@lhci/cli": "^0.17.0",
 		"typescript": "^6.0.3",
 		"wrangler": "^4.169.1"
 	}

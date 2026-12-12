@@ -15,3 +15,16 @@ jobs:
         uses: pnpm/setup@v3
       - name: Build
         run: pnpm build
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pnpm
+        uses: pnpm/setup@v3
+      - name: Build
+        run: pnpm build
+      - name: Lighthouse CI
+        run: pnpm lhci
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
