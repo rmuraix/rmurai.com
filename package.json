@@ -14,16 +14,14 @@
 		"build": "astro build",
 		"preview": "astro build && astro preview",
 		"astro": "astro",
-		"generate-types": "wrangler types",
-		"deploy": "astro build && wrangler deploy",
-		"cf-typegen": "wrangler types",
+		"deploy": "cf deploy",
 		"lhci": "lhci autorun"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^14.4.9",
+		"@astrojs/cloudflare": "^15.0.0",
 		"@astrojs/sitemap": "^3.7.6",
 		"@tailwindcss/vite": "^4.3.5",
-		"astro": "^7.4.13",
+		"astro": "^7.5.0",
 		"motion": "^14.9.1",
 		"simple-icons": "^16.37.0",
 		"tailwindcss": "^4.3.5"
@@ -31,7 +29,7 @@
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
 		"@lhci/cli": "^0.17.0",
-		"typescript": "^6.0.3",
-		"wrangler": "^4.169.1"
+		"cf": "^1.1.0",
+		"typescript": "^6.0.3"
 	}
 }
