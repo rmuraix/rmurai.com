@@ -1,5 +1,5 @@
 ---
-import Icon from '@/components/Icon.astro';
+import Entry from '@/components/Entry.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import SectionLink from '@/components/SectionLink.astro';
 import { site } from '@/lib/site';
@@ -38,38 +38,21 @@ function formatDate(value: string) {
 			articles.length > 0 ? (
 				<ol class="list-none p-0">
 					{articles.map((article) => (
-						<li class="entry" data-reveal>
-							<span class="entry-rule" aria-hidden="true" />
+						<Entry href={article.url} title={article.title}>
+							<Fragment slot="label">
+								{toIsoDate(article.publishedAt) ? (
+									<time datetime={toIsoDate(article.publishedAt)}>
+										{formatDate(article.publishedAt)}
+									</time>
+								) : (
+									article.publishedAt
+								)}
+							</Fragment>
 
-							<div class="grid gap-x-[clamp(1.5rem,4vw,3.5rem)] gap-y-4 md:grid-cols-[6rem_1fr]">
-								<p class="mono pt-[0.4em] text-brand md:text-right">
-									{toIsoDate(article.publishedAt) ? (
-										<time datetime={toIsoDate(article.publishedAt)}>
-											{formatDate(article.publishedAt)}
-										</time>
-									) : (
-										article.publishedAt
-									)}
-								</p>
-
-								<div class="min-w-0">
-									<h3 class="entry-title font-normal tracking-[-0.015em]">
-										<span class="mr-2 select-none" aria-hidden="true">
-											{article.emoji}
-										</span>
-										<a
-											class="stretched-link"
-											href={article.url}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											{article.title}
-										</a>
-										<Icon name="arrow" class="entry-arrow ml-2 inline-block size-4 align-baseline" />
-									</h3>
-								</div>
-							</div>
-						</li>
+							<span slot="prefix" class="mr-2 select-none" aria-hidden="true">
+								{article.emoji}
+							</span>
+						</Entry>
 					))}
 				</ol>
 			) : (

@@ -1,0 +1,4 @@
+title: "ub-MOJI"
+kind: "dataset"
+description: "A publicly available, temporally annotated video dataset of Japanese fingerspelling for sign language recognition and sequence modeling."
+url: "https://tpu-kanglabs.github.io/ub-moji/"

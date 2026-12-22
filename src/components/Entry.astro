@@ -1,0 +1,39 @@
+---
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+	/** Makes the whole row a link to this page. */
+	href?: string;
+	title: string;
+}
+
+const { href, title } = Astro.props;
+---
+
+<li class="entry" data-reveal>
+	<span class="entry-rule" aria-hidden="true" />
+
+	<div class="grid gap-x-[clamp(1.5rem,4vw,3.5rem)] gap-y-4 md:grid-cols-[6rem_1fr]">
+		<p class="mono pt-[0.4em] text-brand md:text-right">
+			<slot name="label" />
+		</p>
+
+		<div class="min-w-0">
+			<h3 class="entry-title font-normal tracking-[-0.015em]">
+				<slot name="prefix" />
+				{href ? (
+					<>
+						<a class="stretched-link" href={href} target="_blank" rel="noopener noreferrer">
+							{title}
+						</a>
+						<Icon name="arrow" class="entry-arrow ml-2 inline-block size-4 align-baseline" />
+					</>
+				) : (
+					title
+				)}
+			</h3>
+
+			<slot />
+		</div>
+	</div>
+</li>

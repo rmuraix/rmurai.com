@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Entry from '@/components/Entry.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { entryCount } from '@/lib/format';
+
+interface Props {
+	projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section id="projects" data-section class="section">
+	<div class="shell">
+		<SectionHeading
+			command="projects"
+			title="Datasets and tools from the research."
+			count={entryCount(projects.length)}
+		>
+			Research outputs released for others to use.
+		</SectionHeading>
+
+		<ol class="list-none p-0">
+			{
+				projects.map(({ data }) => (
+					<Entry href={data.url} title={data.title}>
+						<Fragment slot="label">{data.kind}</Fragment>
+
+						<p class="mt-3 text-[0.9375rem] leading-[1.7] text-ink-muted">{data.description}</p>
+					</Entry>
+				))
+			}
+		</ol>
+	</div>
+</section>

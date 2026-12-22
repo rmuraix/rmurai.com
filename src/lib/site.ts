@@ -36,6 +36,7 @@ export const identityLinks = [
 export const sections = [
   { id: "index", label: "index" },
   { id: "publications", label: "publications" },
+  { id: "projects", label: "projects" },
   { id: "awards", label: "awards" },
   { id: "blog", label: "blog" },
 ] as const;
