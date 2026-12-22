@@ -13,6 +13,8 @@ const publications = defineCollection({
     abstract: z.string().optional(),
     url: z.url(),
     pdfUrl: z.url().optional(),
+    /** Listed on the top page; the rest are left to Google Scholar. */
+    featured: z.boolean().default(false),
   }),
 });
 

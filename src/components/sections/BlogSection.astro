@@ -1,6 +1,7 @@
 ---
 import Icon from '@/components/Icon.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import SectionLink from '@/components/SectionLink.astro';
 import { site } from '@/lib/site';
 import type { ZennArticle } from '@/lib/zenn';
 
@@ -78,11 +79,6 @@ function formatDate(value: string) {
 			)
 		}
 
-		<div class="mt-[clamp(2.5rem,2rem+2vw,3.5rem)]" data-reveal>
-			<a class="chip mono" href={site.zenn} target="_blank" rel="me noopener noreferrer">
-				zenn.dev/rmuraix
-				<Icon name="arrow" class="size-4" />
-			</a>
-		</div>
+		<SectionLink href={site.zenn}>zenn.dev/rmuraix</SectionLink>
 	</div>
 </section>

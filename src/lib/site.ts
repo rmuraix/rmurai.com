@@ -14,6 +14,7 @@ export const site = {
   description:
     "Ryota Murai — master's student in computer vision. Research on Japanese sign language recognition, temporal localization, and multimodal fusion.",
   zenn: "https://zenn.dev/rmuraix",
+  googleScholar: "https://scholar.google.com/citations?user=dyLFMLoAAAAJ",
 } as const;
 
 export const socialLinks: SocialLink[] = [
@@ -21,7 +22,7 @@ export const socialLinks: SocialLink[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/rmurai/", icon: "linkedin" },
   {
     label: "Google Scholar",
-    href: "https://scholar.google.com/citations?user=dyLFMLoAAAAJ",
+    href: site.googleScholar,
     icon: "googleScholar",
   },
 ];
