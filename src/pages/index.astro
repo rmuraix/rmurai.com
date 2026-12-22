@@ -10,7 +10,7 @@ import PublicationsSection from '@/components/sections/PublicationsSection.astro
 import { buildJsonLd } from '@/lib/jsonld';
 import { fetchZennArticles } from '@/lib/zenn';
 
-const publications = (await getCollection('publications')).sort(
+const publications = (await getCollection('publications', ({ data }) => data.featured)).sort(
 	(left, right) =>
 		right.data.year - left.data.year || left.data.title.localeCompare(right.data.title),
 );

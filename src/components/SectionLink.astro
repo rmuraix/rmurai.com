@@ -1,0 +1,16 @@
+---
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+	href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<div class="mt-[clamp(2.5rem,2rem+2vw,3.5rem)]" data-reveal>
+	<a class="chip mono" href={href} target="_blank" rel="me noopener noreferrer">
+		<slot />
+		<Icon name="arrow" class="size-4" />
+	</a>
+</div>

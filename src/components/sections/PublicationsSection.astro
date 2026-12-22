@@ -2,6 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import Icon from '@/components/Icon.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import SectionLink from '@/components/SectionLink.astro';
+import { site } from '@/lib/site';
 
 interface Props {
 	publications: CollectionEntry<'publications'>[];
@@ -16,10 +18,10 @@ const count = publications.length;
 		<SectionHeading
 			command="publications"
 			title="Peer-reviewed papers and conference proceedings."
-			count={`${count} ${count === 1 ? 'entry' : 'entries'}`}
+			count={`${count} selected`}
 		>
-			Work on Japanese sign language recognition — word-level accuracy, point-supervised
-			temporal localization, and multimodal fusion.
+			Selected work on temporal action localization and Japanese sign language recognition.
+			The full list is on Google Scholar.
 		</SectionHeading>
 
 		<ol class="list-none p-0">
@@ -81,5 +83,10 @@ const count = publications.length;
 				))
 			}
 		</ol>
+
+		<SectionLink href={site.googleScholar}>
+			<Icon name="googleScholar" class="size-4" />
+			Google Scholar
+		</SectionLink>
 	</div>
 </section>
