@@ -12,6 +12,7 @@
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
+		"check": "astro check",
 		"preview": "astro build && astro preview",
 		"astro": "astro",
 		"deploy": "astro build && wrangler deploy",
