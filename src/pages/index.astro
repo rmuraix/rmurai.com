@@ -6,6 +6,7 @@ import SiteFooter from '@/components/SiteFooter.astro';
 import AwardsSection from '@/components/sections/AwardsSection.astro';
 import BlogSection from '@/components/sections/BlogSection.astro';
 import HeroSection from '@/components/sections/HeroSection.astro';
+import ProjectsSection from '@/components/sections/ProjectsSection.astro';
 import PublicationsSection from '@/components/sections/PublicationsSection.astro';
 import { buildJsonLd } from '@/lib/jsonld';
 import { fetchZennArticles } from '@/lib/zenn';
@@ -13,6 +14,10 @@ import { fetchZennArticles } from '@/lib/zenn';
 const publications = (await getCollection('publications', ({ data }) => data.featured)).sort(
 	(left, right) =>
 		right.data.year - left.data.year || left.data.title.localeCompare(right.data.title),
+);
+
+const projects = (await getCollection('projects')).sort((left, right) =>
+	left.id.localeCompare(right.id),
 );
 
 const awards = await Promise.all(
@@ -41,6 +46,7 @@ const jsonLd = buildJsonLd({
 	<main id="main" class="overflow-x-clip">
 		<HeroSection />
 		<PublicationsSection publications={publications} />
+		<ProjectsSection projects={projects} />
 		<AwardsSection awards={awards} />
 		<BlogSection articles={zennArticles.slice(0, 3)} totalCount={zennArticles.length} />
 	</main>

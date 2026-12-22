@@ -33,4 +33,15 @@ const awards = defineCollection({
   }),
 });
 
-export const collections = { publications, awards };
+const projects = defineCollection({
+  loader: glob({ base: './src/content/projects', pattern: '**/*.yaml' }),
+  schema: z.object({
+    title: z.string(),
+    /** What was built, e.g. "dataset". */
+    kind: z.string(),
+    description: z.string(),
+    url: z.url(),
+  }),
+});
+
+export const collections = { publications, awards, projects };
