@@ -2,7 +2,6 @@
 import { defineConfig, fontProviders } from "astro/config";
 
 import tailwindcss from "@tailwindcss/vite";
-import cloudflare from "@astrojs/cloudflare";
 
 import sitemap from "@astrojs/sitemap";
 
@@ -22,7 +21,6 @@ const jpSans = ["JP Sans", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothi
 // https://astro.build/config
 export default defineConfig({
   site: "https://rmurai.com",
-  adapter: cloudflare(),
 
   fonts: [
     {
