@@ -14,13 +14,10 @@
 		"build": "astro build",
 		"preview": "astro build && astro preview",
 		"astro": "astro",
-		"generate-types": "wrangler types",
 		"deploy": "astro build && wrangler deploy",
-		"cf-typegen": "wrangler types",
 		"lhci": "lhci autorun"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^14.4.9",
 		"@astrojs/sitemap": "^3.7.6",
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^7.4.13",

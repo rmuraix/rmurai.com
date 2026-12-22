@@ -1,15 +1,13 @@
 {
-	"compatibility_date": "2026-03-17",
-	"compatibility_flags": [
-		"global_fetch_strictly_public"
-	],
+	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "rmurai-com",
-	"main": "@astrojs/cloudflare/entrypoints/server",
+	"compatibility_date": "2026-03-17",
 	"assets": {
-		"directory": "./dist",
-		"binding": "ASSETS"
+		"directory": "./dist"
 	},
 	"observability": {
 		"enabled": true
-	}
+	},
+	// Required by `wrangler preview` (non-production Workers Builds), even when empty.
+	"previews": {}
 }
