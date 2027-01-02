@@ -22,7 +22,7 @@
 		"@astrojs/sitemap": "^3.7.8",
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^7.5.3",
-		"motion": "^14.14.0",
+		"motion": "^15.0.4",
 		"simple-icons": "^16.41.0",
 		"tailwindcss": "^4.3.5"
 	},
